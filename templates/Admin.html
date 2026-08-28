@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>WEBNORA Admin Dashboard</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    margin: 0;
+    background: #070b14;
+    color: white;
+}
+
+header {
+    background: #0d1420;
+    padding: 25px 40px;
+    border-bottom: 1px solid #253247;
+}
+
+header h1 {
+    color: #00eaff;
+    margin: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logout {
+    background: #26364c;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.message {
+    background: #101725;
+    border: 1px solid #26364c;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+.message:hover {
+    border-color: #00eaff;
+}
+
+.label {
+    color: #00eaff;
+    font-weight: bold;
+}
+
+.message-text {
+    margin-top: 15px;
+    padding: 15px;
+    background: #080d16;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+
+.delete {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #e74c3c;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.empty {
+    text-align: center;
+    padding: 50px;
+    color: #8995a8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>WEBNORA</h1>
+
+<p>Admin Dashboard</p>
+
+</header>
+
+<div class="container">
+
+<div class="top">
+
+<h2>Customer Messages</h2>
+
+<a class="logout" href="/logout">
+Logout
+</a>
+
+</div>
+
+
+{% if messages %}
+
+{% for message in messages %}
+
+<div class="message">
+
+<p>
+<span class="label">Name:</span>
+{{ message["name"] }}
+</p>
+
+<p>
+<span class="label">Email:</span>
+{{ message["email"] }}
+</p>
+
+<p>
+<span class="label">Phone:</span>
+{{ message["phone"] or "Not provided" }}
+</p>
+
+<p>
+<span class="label">Service:</span>
+{{ message["service"] or "Not specified" }}
+</p>
+
+<p>
+<span class="label">Date:</span>
+{{ message["created_at"] }}
+</p>
+
+<div class="message-text">
+
+<span class="label">Message:</span>
+
+<br><br>
+
+{{ message["message"] }}
+
+</div>
+
+<a
+class="delete"
+href="/delete/{{ message['id'] }}"
+onclick="return confirm('Delete this message?');"
+>
+Delete
+</a>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+
+<h2>No messages yet</h2>
+
+<p>
+Customer messages will appear here.
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

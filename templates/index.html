@@ -1,0 +1,612 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WEBNORA | Digital Solutions</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#070b14;
+    color:white;
+    overflow-x:hidden;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(7,11,20,.85);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.navbar{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#00eaff;
+    letter-spacing:2px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:30px;
+    font-size:15px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00eaff;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:120px 20px 70px;
+    position:relative;
+    background:
+    radial-gradient(circle at 20% 30%,rgba(0,234,255,.15),transparent 30%),
+    radial-gradient(circle at 80% 70%,rgba(120,70,255,.18),transparent 30%);
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.badge{
+    display:inline-block;
+    padding:10px 18px;
+    border:1px solid rgba(0,234,255,.4);
+    border-radius:30px;
+    color:#00eaff;
+    margin-bottom:25px;
+    background:rgba(0,234,255,.05);
+}
+
+.hero h1{
+    font-size:70px;
+    line-height:1.05;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:#00eaff;
+}
+
+.hero p{
+    font-size:19px;
+    color:#aeb8c9;
+    line-height:1.7;
+    max-width:700px;
+    margin:auto;
+}
+
+.buttons{
+    margin-top:35px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 28px;
+    margin:8px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.primary{
+    background:#00eaff;
+    color:#061018;
+}
+
+.primary:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 30px rgba(0,234,255,.25);
+}
+
+.secondary{
+    border:1px solid #344052;
+    color:white;
+}
+
+.secondary:hover{
+    border-color:#00eaff;
+    color:#00eaff;
+}
+
+section{
+    padding:100px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.section-title h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#9da8bb;
+}
+
+.services{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.card{
+    background:linear-gradient(145deg,#101725,#0b111d);
+    border:1px solid #1d293a;
+    border-radius:18px;
+    padding:35px;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:#00eaff;
+    box-shadow:0 20px 50px rgba(0,234,255,.08);
+}
+
+.icon{
+    width:55px;
+    height:55px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,234,255,.1);
+    color:#00eaff;
+    font-size:25px;
+    margin-bottom:22px;
+}
+
+.card h3{
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#98a4b7;
+    line-height:1.7;
+}
+
+.about{
+    background:#0a101b;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about h2{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.about p{
+    color:#a6b0c0;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.stat{
+    padding:30px;
+    border:1px solid #202d40;
+    border-radius:15px;
+    text-align:center;
+    background:#0e1624;
+}
+
+.stat h3{
+    color:#00eaff;
+    font-size:35px;
+}
+
+.portfolio{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.project{
+    height:230px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#111d30,#172b42);
+    border:1px solid #25364c;
+    display:flex;
+    align-items:flex-end;
+    padding:25px;
+    transition:.3s;
+}
+
+.project:hover{
+    transform:scale(1.03);
+    border-color:#00eaff;
+}
+
+.project h3{
+    font-size:22px;
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact-box{
+    max-width:750px;
+    margin:auto;
+    padding:50px;
+    border-radius:20px;
+    background:linear-gradient(145deg,#101a29,#0b111c);
+    border:1px solid #25364b;
+}
+
+.contact-box p{
+    color:#a5afc0;
+    line-height:1.8;
+    margin:20px 0;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    border-top:1px solid #182232;
+    color:#7e899a;
+}
+
+.mobile-menu{
+    display:none;
+}
+
+@media(max-width:800px){
+
+    nav{
+        display:none;
+    }
+
+    .mobile-menu{
+        display:block;
+        font-size:25px;
+        color:#00eaff;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .services,
+    .portfolio,
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-title h2{
+        font-size:34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="navbar">
+
+<div class="logo">WEBNORA</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="mobile-menu">☰</div>
+
+</div>
+</header>
+
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="badge">🚀 Digital Solutions for Modern Businesses</div>
+
+<h1>
+We Build <span>Digital Experiences</span>
+</h1>
+
+<p>
+WEBNORA is a modern digital solutions company specializing in
+professional websites, graphic design, presentations and creative
+digital services that help businesses grow online.
+</p>
+
+<div class="buttons">
+
+<a href="#contact" class="btn primary">
+Start Your Project
+</a>
+
+<a href="#services" class="btn secondary">
+Explore Services
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="services">
+
+<div class="container">
+
+<div class="section-title">
+<h2>Our Services</h2>
+<p>Creative and professional solutions for your digital presence.</p>
+</div>
+
+<div class="services">
+
+<div class="card">
+<div class="icon">💻</div>
+<h3>Web Development</h3>
+<p>
+Modern, responsive and professional websites designed for
+businesses, brands, portfolios and online stores.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🎨</div>
+<h3>Graphic Design</h3>
+<p>
+Professional logos, social media designs, posters, banners,
+brochures, business cards and complete brand identity.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Presentations</h3>
+<p>
+Creative PowerPoint presentations with animations,
+transitions and professional visual storytelling.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>Social Media Design</h3>
+<p>
+Eye-catching social media posts, advertisements,
+thumbnails and promotional graphics.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🛒</div>
+<h3>E-Commerce</h3>
+<p>
+Professional online stores with attractive layouts,
+product sections and user-friendly interfaces.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">⚡</div>
+<h3>Digital Solutions</h3>
+<p>
+Customized creative and digital solutions built around
+your business requirements.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+
+<section class="about" id="about">
+
+<div class="container">
+
+<div class="about-grid">
+
+<div>
+
+<h2>Why Choose WEBNORA?</h2>
+
+<p>
+We combine creativity, technology and modern design to create
+digital experiences that make businesses look professional.
+</p>
+
+<p>
+Our goal is simple: transform your ideas into powerful digital
+products that help your brand stand out.
+</p>
+
+<a href="#contact" class="btn primary">
+Work With Us
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h3>100%</h3>
+<p>Creative Approach</p>
+</div>
+
+<div class="stat">
+<h3>24/7</h3>
+<p>Digital Solutions</p>
+</div>
+
+<div class="stat">
+<h3>HD</h3>
+<p>Professional Design</p>
+</div>
+
+<div class="stat">
+<h3>∞</h3>
+<p>Creative Possibilities</p>
+</div>
+
+</div>
+
+</div>
+</div>
+
+</section>
+
+
+<section id="portfolio">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>Our Creative Work</h2>
+
+<p>
+A glimpse of what we can create for your brand.
+</p>
+
+</div>
+
+<div class="portfolio">
+
+<div class="project">
+<h3>Business Websites</h3>
+</div>
+
+<div class="project">
+<h3>Brand Identity</h3>
+</div>
+
+<div class="project">
+<h3>Social Media Graphics</h3>
+</div>
+
+<div class="project">
+<h3>PowerPoint Presentations</h3>
+</div>
+
+<div class="project">
+<h3>E-Commerce Stores</h3>
+</div>
+
+<div class="project">
+<h3>Digital Marketing Designs</h3>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="contact" id="contact">
+
+<div class="container">
+
+<div class="contact-box">
+
+<h2>Let's Build Something Amazing</h2>
+
+<p>
+Have an idea for a website, brand or digital project?
+Let's turn your idea into reality with WEBNORA.
+</p>
+
+<a class="btn primary"
+href="https://wa.me/923247941989"
+target="_blank">
+💬 Contact on WhatsApp
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+© 2026 WEBNORA. All Rights Reserved.
+
+</footer>
+
+
+<script>
+
+window.addEventListener("scroll", function(){
+
+const header = document.querySelector("header");
+
+if(window.scrollY > 50){
+header.style.background = "rgba(5,9,16,.96)";
+}else{
+header.style.background = "rgba(7,11,20,.85)";
+}
+
+});
+
+</script>
+
+</body>
+</html>
+```
